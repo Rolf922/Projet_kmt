@@ -1,0 +1,15 @@
+.git
+.gitignore
+.astro
+.wrangler
+dist
+node_modules
+npm-debug.log*
+.env
+.env.*
+!.env.example
+playwright-report
+test-results
+.DS_Store
+Thumbs.db
+
