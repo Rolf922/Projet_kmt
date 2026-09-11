@@ -1,0 +1,17 @@
+---
+import CourseCard from "../../../components/ui/CourseCard.astro";
+import { courses } from "../../../data/courses";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout locale="fr" title="Cours en ligne" alternateUrl="/online-kurse/">
+  <section class="section section-dark">
+    <div class="container">
+      <h1 class="section-title">Cours d’allemand en ligne</h1>
+      <div class="course-grid">
+        {courses.map((course) => <CourseCard course={course} locale="fr" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

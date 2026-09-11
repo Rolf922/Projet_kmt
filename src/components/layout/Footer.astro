@@ -1,0 +1,27 @@
+---
+import { routes } from "../../config/routes";
+import { siteConfig } from "../../config/site";
+import type { Locale } from "../../types/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href={routes.home[locale]}>KMT <span>CENTER</span></a>
+    <div>
+      <a href={`tel:+${siteConfig.phoneInternational}`}>{siteConfig.phoneDisplay}</a><br />
+      <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+    </div>
+    <nav aria-label={locale === "de" ? "Rechtliches" : "Informations légales"}>
+      <a href={routes.legal[locale]}>{locale === "de" ? "Impressum" : "Mentions légales"}</a>
+      {" · "}
+      <a href={routes.privacy[locale]}>{locale === "de" ? "Datenschutz" : "Confidentialité"}</a>
+    </nav>
+  </div>
+</footer>
+

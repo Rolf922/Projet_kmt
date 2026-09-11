@@ -1,0 +1,24 @@
+---
+import CourseCard from "../ui/CourseCard.astro";
+import { paymentConfig } from "../../config/site";
+import { courses } from "../../data/courses";
+import { formatFcfa } from "../../i18n/utils";
+import type { Locale } from "../../types/site";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const de = locale === "de";
+---
+
+<section class="section section-dark">
+  <div class="container">
+    <h2 class="section-title">{de ? "Dein Niveau. Dein nächster Schritt." : "Ton niveau. Ta prochaine étape."}</h2>
+    <div class="course-grid">
+      {courses.map((course) => <CourseCard course={course} locale={locale} />)}
+    </div>
+    <p>
+      {de ? "Einmalige Anmeldegebühr" : "Frais d’inscription uniques"}:
+      {formatFcfa(paymentConfig.enrollmentFeeFcfa, locale)}
+    </p>
+  </div>
+</section>
+

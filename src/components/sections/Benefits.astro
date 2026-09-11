@@ -1,0 +1,35 @@
+---
+import type { Locale } from "../../types/site";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const de = locale === "de";
+const benefits = de
+  ? [
+      ["Live statt allein", "Interaktive Online-Kurse mit echten Lehrkräften."],
+      ["Persönlich begleitet", "Klare Rückmeldungen und individuelle Unterstützung."],
+      ["Flexibel von überall", "Lerne dort, wo es für dich am besten passt."],
+      ["WhatsApp Support", "Kurze Wege für Fragen, Material und Anmeldung."],
+    ]
+  : [
+      ["Des cours en direct", "Des cours interactifs avec de vrais enseignants."],
+      ["Un suivi personnel", "Des retours clairs et un accompagnement individuel."],
+      ["Depuis partout", "Apprends où que tu sois, selon tes possibilités."],
+      ["Support WhatsApp", "Questions, ressources et inscriptions simplement."],
+    ];
+---
+
+<section id="warum" class="section">
+  <div class="container">
+    <h2 class="section-title">{de ? "Warum KMT Center?" : "Pourquoi KMT Center ?"}</h2>
+    <div class="benefit-grid">
+      {benefits.map(([title, description], index) => (
+        <article class:list={["card", { "card-featured": index === 0 }]}>
+          <small>0{index + 1}</small>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+

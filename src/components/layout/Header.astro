@@ -1,0 +1,56 @@
+---
+import { routes } from "../../config/routes";
+import { ui } from "../../i18n/ui";
+import type { Locale } from "../../types/site";
+
+interface Props {
+  locale: Locale;
+  alternateUrl: string;
+}
+
+const { locale, alternateUrl } = Astro.props;
+const copy = ui[locale];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={routes.home[locale]} aria-label="KMT Center">
+      KMT <span>CENTER</span>
+    </a>
+
+    <button
+      class="button button-secondary menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      data-menu-toggle
+    >
+      {copy.menu}
+    </button>
+
+    <nav id="primary-navigation" class="site-nav" aria-label={copy.menu} data-navigation>
+      <a href={routes.home[locale]}>{copy.nav.home}</a>
+      <a href={`${routes.home[locale]}#warum`}>{copy.nav.why}</a>
+      <a href={routes.courses[locale]}>{copy.nav.courses}</a>
+      <a href={routes.examPreparation[locale]}>{copy.nav.exams}</a>
+      <a href={routes.about[locale]}>{copy.nav.about}</a>
+      <a href={routes.contact[locale]}>{copy.nav.contact}</a>
+      <a href={alternateUrl} hreflang={locale === "de" ? "fr" : "de"}>
+        {locale === "de" ? "FR" : "DE"}
+      </a>
+      <a class="button" href={routes.contact[locale]}>{copy.enroll}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const navigation = document.querySelector("[data-navigation]");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    navigation?.setAttribute("data-open", String(!isOpen));
+  });
+</script>
+

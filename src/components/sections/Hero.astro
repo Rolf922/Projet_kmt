@@ -1,0 +1,29 @@
+---
+import { routes } from "../../config/routes";
+import { siteConfig } from "../../config/site";
+import type { Locale } from "../../types/site";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const de = locale === "de";
+const whatsappUrl = `https://wa.me/${siteConfig.phoneInternational}`;
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>{de ? "Deutsch lernen. Online. Persönlich." : "Apprendre l’allemand. En ligne. Ensemble."}</h1>
+      <p>
+        {de
+          ? "Bei KMT Center lernst du Deutsch einfach online – in kleinen Gruppen, mit engagierten Lehrkräften, von A1 bis C1."
+          : "Chez KMT Center, apprends l’allemand en ligne, en petits groupes et avec des enseignants engagés, du niveau A1 au C1."}
+      </p>
+      <div class="hero-actions">
+        <a class="button" href={routes.courses[locale]}>{de ? "Online-Kurs finden" : "Trouver mon cours"}</a>
+        <a class="button button-secondary" href={whatsappUrl}>{de ? "Per WhatsApp anmelden" : "S’inscrire par WhatsApp"}</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"></div>
+  </div>
+</section>
+

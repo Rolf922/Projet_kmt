@@ -1,0 +1,23 @@
+---
+import type { Locale } from "../../types/site";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const de = locale === "de";
+---
+
+<section class="section">
+  <div class="container split-grid">
+    <div class="card">
+      <small>{de ? "Kursmaterial" : "Support de cours"}</small>
+      <h3>{de ? "Verben vergleichen" : "Comparer les verbes"}</h3>
+      <p>machen — faire</p>
+      <p>lernen — apprendre</p>
+      <p>sprechen — parler</p>
+    </div>
+    <div>
+      <h2 class="section-title">{de ? "Verstehen statt nur auswendig lernen." : "Comprendre plutôt que mémoriser."}</h2>
+      <p>{de ? "Übersichtliche Materialien begleiten jede Live-Session." : "Des supports clairs accompagnent chaque cours en direct."}</p>
+    </div>
+  </div>
+</section>
+
