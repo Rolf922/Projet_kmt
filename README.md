@@ -26,6 +26,28 @@ npm run build
 Deployment will be available through `npm run deploy` after the Cloudflare
 account and production domain are configured.
 
+## Docker
+
+Docker is optional. It builds the static site with Node.js and serves the result
+with NGINX on port 8080.
+
+```bash
+docker build -t kmt-center:local .
+docker run --rm -p 8080:8080 --name kmt-center kmt-center:local
+```
+
+Then open `http://localhost:8080`.
+
+The equivalent Compose workflow is:
+
+```bash
+docker compose up --build
+docker compose down
+```
+
+The current container is intentionally static. It must be redesigned when
+student authentication or other server-rendered Astro routes are introduced.
+
 ## Project map
 
 - `src/components/`: reusable layout, sections, UI, and contact components.

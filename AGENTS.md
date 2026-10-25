@@ -22,6 +22,7 @@ These instructions apply to the entire repository.
 - The public site should use Astro as a light organizational layer while keeping the browser output to semantic HTML, custom CSS, and minimal native JavaScript. React is not part of the initial stack.
 - Manual Orange Money and MTN Mobile Money instructions are planned. The website must never claim that a payment succeeded before a KMT administrator verifies it.
 - Student accounts, a PostgreSQL database, and payment-status tracking are planned for a later phase. Supabase is the current candidate, but it must be re-evaluated when that phase begins.
+- Docker provides an optional static build/runtime environment. It is not a requirement for Cloudflare deployment, and the NGINX runtime must be revisited before server-rendered authentication features are introduced.
 
 ## Decision practice
 
