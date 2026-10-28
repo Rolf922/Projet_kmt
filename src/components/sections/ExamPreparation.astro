@@ -1,21 +1,28 @@
 ---
 import { routes } from "../../config/routes";
+import { examPreparation } from "../../data/exam-preparation";
+import { ui } from "../../i18n/ui";
 import type { Locale } from "../../types/site";
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+}
 const { locale } = Astro.props;
-const de = locale === "de";
+const copy = ui[locale].examPreparation;
 ---
 
 <section class="section">
   <div class="container split-grid">
     <div>
-      <h2 class="section-title">{de ? "Online-Prüfungsvorbereitung" : "Préparation aux examens en ligne"}</h2>
-      <p>{de ? "Realistische Simulationen, strukturierte Übungen und persönliches Feedback." : "Des simulations réalistes, des exercices structurés et des retours personnalisés."}</p>
-      <a href={routes.examPreparation[locale]}>{de ? "Informationen anfragen" : "Demander des informations"}</a>
+      <h2 class="section-title">{copy.sectionTitle}</h2>
+      <p>{copy.introduction}</p>
+      <a href={routes.examPreparation[locale]}>{copy.requestInformation}</a>
     </div>
     <div class="card">
-      <p>{de ? "Prüfungen und Preise auf Anfrage." : "Examens et tarifs sur demande."}</p>
+      <p class="card-kicker">{copy.durationLabel}</p>
+      <p class="metric-value">
+        {examPreparation.durationWeeks} {copy.weeks}
+      </p>
+      <p>{copy.priceNotice}</p>
     </div>
   </div>
 </section>
-

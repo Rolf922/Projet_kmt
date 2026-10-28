@@ -5,7 +5,7 @@
 
 ## Context
 
-KMT Center currently needs a bilingual informational website. Student accounts and
+KMT Center initially needed a bilingual informational website. Student accounts and
 manual Mobile Money payment tracking are planned, but are not part of the first
 release.
 
@@ -22,4 +22,3 @@ site. Keep the initial output static and deployable as static assets.
 - Server rendering can be enabled only when forms or authenticated pages require it.
 - Authentication and database access remain a separate, security-reviewed phase.
 - A small build step is required, so this is not a collection of directly opened HTML files.
-

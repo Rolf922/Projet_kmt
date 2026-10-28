@@ -6,14 +6,18 @@ import ExamPreparation from "../sections/ExamPreparation.astro";
 import FinalCTA from "../sections/FinalCTA.astro";
 import Hero from "../sections/Hero.astro";
 import LearningPreview from "../sections/LearningPreview.astro";
+import NextIntake from "../sections/NextIntake.astro";
 import Steps from "../sections/Steps.astro";
 import type { Locale } from "../../types/site";
 
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+}
 const { locale } = Astro.props;
 ---
 
 <Hero locale={locale} />
+<NextIntake locale={locale} />
 <Benefits locale={locale} />
 <CourseGrid locale={locale} />
 <ExamPreparation locale={locale} />
@@ -21,4 +25,3 @@ const { locale } = Astro.props;
 <LearningPreview locale={locale} />
 <Community locale={locale} />
 <FinalCTA locale={locale} />
-

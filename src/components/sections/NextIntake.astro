@@ -1,0 +1,42 @@
+---
+import { routes } from "../../config/routes";
+import { currentIntake } from "../../data/intakes";
+import { ui } from "../../i18n/ui";
+import { formatLocalizedDate } from "../../i18n/utils";
+import type { Locale } from "../../types/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = ui[locale].nextIntake;
+---
+
+{currentIntake.active && (
+  <section class="section intake-summary">
+    <div class="container split-grid intake-summary-grid">
+      <div>
+        <h2 class="section-title">{copy.sectionTitle}</h2>
+        <p>{copy.introduction}</p>
+        <p class="intake-date">
+          <span>{copy.startsOn}</span>
+          <strong>{formatLocalizedDate(currentIntake.startDate, locale)}</strong>
+        </p>
+        <a class="button" href={routes.nextIntake[locale]}>
+          {copy.viewDetails}
+        </a>
+      </div>
+      <a class="intake-flyer-preview" href={routes.nextIntake[locale]}>
+        <img
+          src={currentIntake.flyer.src}
+          width={currentIntake.flyer.width}
+          height={currentIntake.flyer.height}
+          alt={currentIntake.flyer.alt[locale]}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    </div>
+  </section>
+)}

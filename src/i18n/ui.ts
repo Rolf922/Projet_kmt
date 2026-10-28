@@ -1,45 +1,627 @@
 import type { Locale } from "../types/site";
 
+interface UiCopy {
+  siteDescription: string;
+  skipLink: string;
+  menu: string;
+  close: string;
+  enroll: string;
+  languageSwitcherLabel: string;
+  nav: {
+    home: string;
+    why: string;
+    courses: string;
+    exams: string;
+    nextIntake: string;
+    about: string;
+    contact: string;
+  };
+  contact: {
+    title: string;
+    existingEmail: string;
+    callback: string;
+    newStudentForm: string;
+    liveSupport: string;
+    unavailable: string;
+    whatsappMessage: string;
+  };
+  footer: {
+    legalNavigation: string;
+    legal: string;
+    privacy: string;
+  };
+  hero: {
+    title: string;
+    introduction: string;
+    findCourse: string;
+    whatsappEnrollment: string;
+    bannerAlt: string;
+  };
+  benefits: {
+    title: string;
+    items: Array<{ title: string; description: string }>;
+  };
+  courses: {
+    sectionTitle: string;
+    indexTitle: string;
+    months: string;
+    uponRequest: string;
+    details: string;
+    namePrefix: string;
+    levelLabel: string;
+    durationLabel: string;
+    priceLabel: string;
+    formatLabel: string;
+    liveOnline: string;
+    platformsLabel: string;
+    platforms: string;
+    goalsTitle: string;
+    includedTitle: string;
+    included: string[];
+    backToCourses: string;
+    enroll: string;
+  };
+  examPreparation: {
+    sectionTitle: string;
+    introduction: string;
+    requestInformation: string;
+    priceNotice: string;
+    durationLabel: string;
+    weeks: string;
+    priceLabel: string;
+    uponRequest: string;
+    levelsTitle: string;
+    featuresTitle: string;
+    disclaimer: string;
+    enroll: string;
+  };
+  nextIntake: {
+    sectionTitle: string;
+    pageTitle: string;
+    introduction: string;
+    startsOn: string;
+    viewDetails: string;
+    viewFlyer: string;
+    enroll: string;
+    flyerCaption: string;
+  };
+  steps: {
+    title: string;
+    items: string[];
+  };
+  learningPreview: {
+    materialLabel: string;
+    cardTitle: string;
+    title: string;
+    description: string;
+    examples: Array<{ source: string; translation: string }>;
+  };
+  community: {
+    title: string;
+    description: string;
+    testimonialLabel: string;
+    testimonialPlaceholder: string;
+  };
+  finalCta: {
+    title: string;
+    description: string;
+    action: string;
+  };
+  pages: {
+    examPreparation: { title: string; body: string };
+    about: { title: string; body: string };
+    contact: { title: string; body: string };
+    legal: { title: string; body: string };
+    privacy: { title: string; body: string };
+  };
+  notFound: {
+    title: string;
+    body: string;
+    home: string;
+  };
+}
+
 export const ui = {
   de: {
     siteDescription: "Online-Deutschkurse von A1 bis C1 bei KMT Center.",
+    skipLink: "Zum Inhalt springen",
+    menu: "Menü",
+    close: "Schließen",
+    enroll: "Jetzt anmelden",
+    languageSwitcherLabel: "Sprache wählen",
     nav: {
       home: "Startseite",
       why: "Warum KMT Center",
       courses: "Online-Kurse",
       exams: "Prüfungsvorbereitung",
+      nextIntake: "Nächster Kursstart",
       about: "Über uns",
       contact: "Kontakt",
     },
-    enroll: "Jetzt anmelden",
-    menu: "Menü",
-    close: "Schließen",
-    contactTitle: "Wie möchtest du uns erreichen?",
-    existingEmail: "E-Mail · nur für bestehende Schüler",
-    callback: "Rückruf vereinbaren",
-    newStudentForm: "Kontaktformular · nur für Neukunden",
-    liveSupport: "Online Live Support",
-    unavailable: "Nicht verfügbar",
+    contact: {
+      title: "Wie möchtest du uns erreichen?",
+      existingEmail: "E-Mail · nur für bestehende Schüler",
+      callback: "Rückruf vereinbaren",
+      newStudentForm: "Kontaktformular · nur für Neukunden",
+      liveSupport: "Online Live Support",
+      unavailable: "Nicht verfügbar",
+      whatsappMessage: "Hallo KMT Center, ich interessiere mich für einen Online-Deutschkurs.",
+    },
+    footer: {
+      legalNavigation: "Rechtliches",
+      legal: "Impressum",
+      privacy: "Datenschutz",
+    },
+    hero: {
+      title: "Deutsch lernen. Online. Persönlich.",
+      introduction:
+        "Bei KMT Center lernst du Deutsch einfach online – in kleinen Gruppen, mit engagierten Lehrkräften, von A1 bis C1.",
+      findCourse: "Online-Kurs finden",
+      whatsappEnrollment: "Per WhatsApp anmelden",
+      bannerAlt: "Teilnehmerin lernt online am Laptop mit KMT Center.",
+    },
+    benefits: {
+      title: "Warum KMT Center?",
+      items: [
+        {
+          title: "Live statt allein",
+          description: "Interaktive Online-Kurse mit echten Lehrkräften.",
+        },
+        {
+          title: "Persönlich begleitet",
+          description: "Klare Rückmeldungen und individuelle Unterstützung.",
+        },
+        {
+          title: "Flexibel von überall",
+          description: "Lerne dort, wo es für dich am besten passt.",
+        },
+        {
+          title: "WhatsApp Support",
+          description: "Kurze Wege für Fragen, Material und Anmeldung.",
+        },
+      ],
+    },
+    courses: {
+      sectionTitle: "Dein Niveau. Dein nächster Schritt.",
+      indexTitle: "Online-Deutschkurse",
+      months: "Monate",
+      uponRequest: "Auf Anfrage",
+      details: "Kursdetails",
+      namePrefix: "Deutsch",
+      levelLabel: "Niveau",
+      durationLabel: "Dauer",
+      priceLabel: "Kursgebühr",
+      formatLabel: "Format",
+      liveOnline: "100 % online · Live-Unterricht",
+      platformsLabel: "Virtueller Unterricht",
+      platforms: "Je nach Kurs über Zoom, Microsoft Teams oder Google Meet.",
+      goalsTitle: "Das kannst du nach dem Kurs",
+      includedTitle: "So lernst du bei KMT Center",
+      included: [
+        "Live-Unterricht mit einer echten Lehrkraft",
+        "Klare Lernmaterialien und strukturierte Übungen",
+        "Regelmäßige Sprechpraxis in der Gruppe",
+        "Unterstützung und Kursinformationen über WhatsApp",
+      ],
+      backToCourses: "Alle Online-Kurse",
+      enroll: "Kurs über WhatsApp anfragen",
+    },
+    examPreparation: {
+      sectionTitle: "Online-Prüfungsvorbereitung",
+      introduction: "Realistische Simulationen, strukturierte Übungen und persönliches Feedback.",
+      requestInformation: "Informationen anfragen",
+      priceNotice: "A1 bis B2: 45.000 FCFA · C1/TestDaF: auf Anfrage",
+      durationLabel: "Dauer",
+      weeks: "Wochen",
+      priceLabel: "Preis",
+      uponRequest: "Auf Anfrage",
+      levelsTitle: "Prüfungsvorbereitung nach Niveau",
+      featuresTitle: "Darauf bereitest du dich vor",
+      disclaimer:
+        "Die Vorbereitung unterstützt dich gezielt bei deiner Prüfung. Ein Prüfungserfolg kann nicht garantiert werden.",
+      enroll: "Vorbereitung über WhatsApp anfragen",
+    },
+    nextIntake: {
+      sectionTitle: "Dein nächster Kursstart",
+      pageTitle: "Nächster Kursstart",
+      introduction:
+        "Sichere dir deinen Platz in der nächsten Runde unserer 100 % online durchgeführten Deutschkurse.",
+      startsOn: "Die Kurse beginnen am",
+      viewDetails: "Kursstart ansehen",
+      viewFlyer: "Flyer in voller Größe öffnen",
+      enroll: "Platz über WhatsApp anfragen",
+      flyerCaption: "Aktueller KMT-Center-Flyer zur nächsten Kursrunde.",
+    },
+    steps: {
+      title: "In 4 Schritten im Kurs",
+      items: ["Niveau wählen", "Per WhatsApp anmelden", "Zugang erhalten", "Online lernen"],
+    },
+    learningPreview: {
+      materialLabel: "Kursmaterial",
+      cardTitle: "Verben vergleichen",
+      title: "Verstehen statt nur auswendig lernen.",
+      description: "Übersichtliche Materialien begleiten jede Live-Session.",
+      examples: [
+        { source: "machen", translation: "faire" },
+        { source: "lernen", translation: "apprendre" },
+        { source: "sprechen", translation: "parler" },
+      ],
+    },
+    community: {
+      title: "Gemeinsam dranbleiben.",
+      description: "Fragen stellen, Materialien erhalten und mit deiner Gruppe verbunden bleiben.",
+      testimonialLabel: "Dein Lernalltag",
+      testimonialPlaceholder:
+        "Live-Unterricht, strukturierte Übungen und WhatsApp-Support greifen ineinander, damit du regelmäßig weiterlernst.",
+    },
+    finalCta: {
+      title: "Bereit für dein Deutsch?",
+      description: "Finde deinen Online-Kurs und starte mit KMT Center.",
+      action: "Jetzt anmelden",
+    },
+    pages: {
+      examPreparation: {
+        title: "Online-Prüfungsvorbereitung",
+        body: "Sechs Wochen gezielte Online-Vorbereitung für A1 bis B2 sowie C1/TestDaF auf Anfrage.",
+      },
+      about: {
+        title: "Über KMT Center",
+        body: "KMT Center begleitet Deutschlernende von A1 bis C1 mit 100 % online durchgeführten Live-Kursen, klaren Lernmaterialien, persönlicher Unterstützung und gezielter Prüfungsvorbereitung.",
+      },
+      contact: {
+        title: "Kontakt",
+        body: "Du interessierst dich für einen Kurs oder eine Prüfungsvorbereitung? Kontaktiere KMT Center direkt per WhatsApp, Telefon oder E-Mail.",
+      },
+      legal: {
+        title: "Impressum",
+        body: "Die rechtlich geprüften Angaben werden vor der Veröffentlichung ergänzt.",
+      },
+      privacy: {
+        title: "Datenschutz",
+        body: "Die Datenschutzerklärung wird an die tatsächlich eingesetzten Dienste und Datenflüsse angepasst.",
+      },
+    },
+    notFound: {
+      title: "Seite nicht gefunden",
+      body: "Diese Seite wurde nicht gefunden.",
+      home: "Zur Startseite",
+    },
   },
   fr: {
     siteDescription: "Cours d’allemand en ligne de A1 à C1 avec KMT Center.",
+    skipLink: "Aller au contenu",
+    menu: "Menu",
+    close: "Fermer",
+    enroll: "S’inscrire",
+    languageSwitcherLabel: "Choisir la langue",
     nav: {
       home: "Accueil",
       why: "Pourquoi KMT Center",
       courses: "Cours en ligne",
       exams: "Préparation aux examens",
+      nextIntake: "Prochaine rentrée",
       about: "À propos",
       contact: "Contact",
     },
-    enroll: "S’inscrire",
-    menu: "Menu",
-    close: "Fermer",
-    contactTitle: "Comment souhaitez-vous nous contacter ?",
-    existingEmail: "E-mail · élèves actuels uniquement",
-    callback: "Demander un rappel",
-    newStudentForm: "Formulaire · nouveaux élèves uniquement",
-    liveSupport: "Assistance en direct",
-    unavailable: "Indisponible",
+    contact: {
+      title: "Comment souhaitez-vous nous contacter ?",
+      existingEmail: "E-mail · élèves actuels uniquement",
+      callback: "Demander un rappel",
+      newStudentForm: "Formulaire · nouveaux élèves uniquement",
+      liveSupport: "Assistance en direct",
+      unavailable: "Indisponible",
+      whatsappMessage:
+        "Bonjour KMT Center, je souhaite recevoir des informations sur vos cours d’allemand en ligne.",
+    },
+    footer: {
+      legalNavigation: "Informations légales",
+      legal: "Mentions légales",
+      privacy: "Confidentialité",
+    },
+    hero: {
+      title: "Apprendre l’allemand. En ligne. Ensemble.",
+      introduction:
+        "Chez KMT Center, apprends l’allemand en ligne, en petits groupes et avec des enseignants engagés, du niveau A1 au C1.",
+      findCourse: "Trouver mon cours",
+      whatsappEnrollment: "S’inscrire par WhatsApp",
+      bannerAlt: "Apprenante suivant un cours en ligne sur son ordinateur avec KMT Center.",
+    },
+    benefits: {
+      title: "Pourquoi KMT Center ?",
+      items: [
+        {
+          title: "Des cours en direct",
+          description: "Des cours interactifs avec de vrais enseignants.",
+        },
+        {
+          title: "Un suivi personnel",
+          description: "Des retours clairs et un accompagnement individuel.",
+        },
+        {
+          title: "Depuis partout",
+          description: "Apprends où que tu sois, selon tes possibilités.",
+        },
+        {
+          title: "Support WhatsApp",
+          description: "Questions, ressources et inscriptions simplement.",
+        },
+      ],
+    },
+    courses: {
+      sectionTitle: "Ton niveau. Ta prochaine étape.",
+      indexTitle: "Cours d’allemand en ligne",
+      months: "mois",
+      uponRequest: "Sur demande",
+      details: "Détails du cours",
+      namePrefix: "Allemand",
+      levelLabel: "Niveau",
+      durationLabel: "Durée",
+      priceLabel: "Tarif du cours",
+      formatLabel: "Format",
+      liveOnline: "100 % en ligne · cours en direct",
+      platformsLabel: "Classe virtuelle",
+      platforms: "Selon le cours, sur Zoom, Microsoft Teams ou Google Meet.",
+      goalsTitle: "Ce que tu sauras faire après le cours",
+      includedTitle: "Comment tu apprends chez KMT Center",
+      included: [
+        "Cours en direct avec un véritable enseignant",
+        "Supports clairs et exercices structurés",
+        "Pratique régulière de l’expression orale en groupe",
+        "Accompagnement et informations par WhatsApp",
+      ],
+      backToCourses: "Tous les cours en ligne",
+      enroll: "Demander ce cours sur WhatsApp",
+    },
+    examPreparation: {
+      sectionTitle: "Préparation aux examens en ligne",
+      introduction:
+        "Des simulations réalistes, des exercices structurés et des retours personnalisés.",
+      requestInformation: "Demander des informations",
+      priceNotice: "A1 à B2 : 45 000 FCFA · C1/TestDaF : sur demande",
+      durationLabel: "Durée",
+      weeks: "semaines",
+      priceLabel: "Tarif",
+      uponRequest: "Sur demande",
+      levelsTitle: "Préparation selon ton examen",
+      featuresTitle: "Ce que comprend la préparation",
+      disclaimer:
+        "La préparation t’accompagne de façon ciblée, mais ne peut pas garantir la réussite à l’examen.",
+      enroll: "Demander la préparation sur WhatsApp",
+    },
+    nextIntake: {
+      sectionTitle: "Ta prochaine rentrée",
+      pageTitle: "Prochaine rentrée",
+      introduction:
+        "Réserve ta place pour la prochaine session de nos cours d’allemand 100 % en ligne.",
+      startsOn: "Les cours commencent le",
+      viewDetails: "Voir la prochaine rentrée",
+      viewFlyer: "Ouvrir le flyer en grand",
+      enroll: "Réserver ma place par WhatsApp",
+      flyerCaption: "Flyer actuel de la prochaine rentrée KMT Center.",
+    },
+    steps: {
+      title: "Commencer en 4 étapes",
+      items: [
+        "Choisir son niveau",
+        "S’inscrire par WhatsApp",
+        "Recevoir son accès",
+        "Apprendre en ligne",
+      ],
+    },
+    learningPreview: {
+      materialLabel: "Support de cours",
+      cardTitle: "Comparer les verbes",
+      title: "Comprendre plutôt que mémoriser.",
+      description: "Des supports clairs accompagnent chaque cours en direct.",
+      examples: [
+        { source: "machen", translation: "faire" },
+        { source: "lernen", translation: "apprendre" },
+        { source: "sprechen", translation: "parler" },
+      ],
+    },
+    community: {
+      title: "Avancer ensemble.",
+      description: "Pose tes questions, reçois tes supports et reste en contact avec ton groupe.",
+      testimonialLabel: "Ton apprentissage au quotidien",
+      testimonialPlaceholder:
+        "Cours en direct, exercices structurés et accompagnement WhatsApp se complètent pour t’aider à progresser régulièrement.",
+    },
+    finalCta: {
+      title: "Prêt à améliorer ton allemand ?",
+      description: "Trouve ton cours en ligne et commence avec KMT Center.",
+      action: "S’inscrire maintenant",
+    },
+    pages: {
+      examPreparation: {
+        title: "Préparation aux examens en ligne",
+        body: "Six semaines de préparation ciblée en ligne pour A1 à B2, ainsi que C1/TestDaF sur demande.",
+      },
+      about: {
+        title: "À propos de KMT Center",
+        body: "KMT Center accompagne les apprenants du niveau A1 au C1 grâce à des cours d’allemand 100 % en ligne et en direct, des supports clairs, un suivi personnel et une préparation ciblée aux examens.",
+      },
+      contact: {
+        title: "Contact",
+        body: "Tu souhaites rejoindre un cours ou préparer un examen ? Contacte directement KMT Center par WhatsApp, téléphone ou e-mail.",
+      },
+      legal: {
+        title: "Mentions légales",
+        body: "Les informations vérifiées juridiquement seront ajoutées avant la publication.",
+      },
+      privacy: {
+        title: "Confidentialité",
+        body: "La politique sera adaptée aux services et traitements de données réellement utilisés.",
+      },
+    },
+    notFound: {
+      title: "Page introuvable",
+      body: "Cette page est introuvable.",
+      home: "Retour à l’accueil",
+    },
   },
-} as const satisfies Record<Locale, object>;
-
+  en: {
+    siteDescription: "Online German courses from A1 to C1 at KMT Center.",
+    skipLink: "Skip to content",
+    menu: "Menu",
+    close: "Close",
+    enroll: "Enroll now",
+    languageSwitcherLabel: "Choose language",
+    nav: {
+      home: "Home",
+      why: "Why KMT Center",
+      courses: "Online courses",
+      exams: "Exam preparation",
+      nextIntake: "Next intake",
+      about: "About us",
+      contact: "Contact",
+    },
+    contact: {
+      title: "How would you like to contact us?",
+      existingEmail: "Email · current students only",
+      callback: "Request a callback",
+      newStudentForm: "Contact form · new students only",
+      liveSupport: "Online live support",
+      unavailable: "Unavailable",
+      whatsappMessage:
+        "Hello KMT Center, I would like information about your online German courses.",
+    },
+    footer: {
+      legalNavigation: "Legal information",
+      legal: "Legal notice",
+      privacy: "Privacy",
+    },
+    hero: {
+      title: "Learn German. Online. Personally.",
+      introduction:
+        "Learn German online with KMT Center in small groups, with dedicated teachers, from A1 to C1.",
+      findCourse: "Find an online course",
+      whatsappEnrollment: "Enroll via WhatsApp",
+      bannerAlt: "Learner attending an online KMT Center course on her laptop.",
+    },
+    benefits: {
+      title: "Why KMT Center?",
+      items: [
+        {
+          title: "Live, not alone",
+          description: "Interactive online courses with real teachers.",
+        },
+        {
+          title: "Personal guidance",
+          description: "Clear feedback and individual support.",
+        },
+        {
+          title: "Flexible from anywhere",
+          description: "Learn wherever works best for you.",
+        },
+        {
+          title: "WhatsApp support",
+          description: "A simple way to ask questions, receive materials, and enroll.",
+        },
+      ],
+    },
+    courses: {
+      sectionTitle: "Your level. Your next step.",
+      indexTitle: "Online German courses",
+      months: "months",
+      uponRequest: "On request",
+      details: "Course details",
+      namePrefix: "German",
+      levelLabel: "Level",
+      durationLabel: "Duration",
+      priceLabel: "Course fee",
+      formatLabel: "Format",
+      liveOnline: "100% online · live classes",
+      platformsLabel: "Virtual classroom",
+      platforms: "Depending on the course, via Zoom, Microsoft Teams, or Google Meet.",
+      goalsTitle: "What you will be able to do",
+      includedTitle: "How you learn at KMT Center",
+      included: [
+        "Live classes with a real teacher",
+        "Clear learning materials and structured practice",
+        "Regular speaking practice with your group",
+        "Support and course information via WhatsApp",
+      ],
+      backToCourses: "All online courses",
+      enroll: "Ask about this course on WhatsApp",
+    },
+    examPreparation: {
+      sectionTitle: "Online exam preparation",
+      introduction: "Realistic simulations, structured exercises, and personal feedback.",
+      requestInformation: "Request information",
+      priceNotice: "A1 to B2: 45,000 FCFA · C1/TestDaF: on request",
+      durationLabel: "Duration",
+      weeks: "weeks",
+      priceLabel: "Price",
+      uponRequest: "On request",
+      levelsTitle: "Preparation for your exam level",
+      featuresTitle: "What the preparation includes",
+      disclaimer:
+        "The course provides targeted exam preparation, but it cannot guarantee a passing result.",
+      enroll: "Ask about exam preparation on WhatsApp",
+    },
+    nextIntake: {
+      sectionTitle: "Your next course intake",
+      pageTitle: "Next intake",
+      introduction: "Reserve your place in the next round of our 100% online German courses.",
+      startsOn: "Classes start on",
+      viewDetails: "View the next intake",
+      viewFlyer: "Open the full-size flyer",
+      enroll: "Reserve my place via WhatsApp",
+      flyerCaption: "Current KMT Center flyer for the next course intake.",
+    },
+    steps: {
+      title: "Start your course in 4 steps",
+      items: ["Choose your level", "Enroll via WhatsApp", "Receive access", "Learn online"],
+    },
+    learningPreview: {
+      materialLabel: "Course material",
+      cardTitle: "Compare verbs",
+      title: "Understand instead of just memorizing.",
+      description: "Clear learning materials support every live session.",
+      examples: [
+        { source: "machen", translation: "to do" },
+        { source: "lernen", translation: "to learn" },
+        { source: "sprechen", translation: "to speak" },
+      ],
+    },
+    community: {
+      title: "Keep progressing together.",
+      description: "Ask questions, receive materials, and stay connected with your group.",
+      testimonialLabel: "Your learning routine",
+      testimonialPlaceholder:
+        "Live classes, structured practice, and WhatsApp support work together to help you keep progressing.",
+    },
+    finalCta: {
+      title: "Ready to improve your German?",
+      description: "Find your online course and get started with KMT Center.",
+      action: "Enroll now",
+    },
+    pages: {
+      examPreparation: {
+        title: "Online exam preparation",
+        body: "Six weeks of focused online preparation for A1 to B2, with C1/TestDaF available on request.",
+      },
+      about: {
+        title: "About KMT Center",
+        body: "KMT Center supports learners from A1 to C1 through 100% online live German courses, clear learning materials, personal guidance, and focused exam preparation.",
+      },
+      contact: {
+        title: "Contact",
+        body: "Would you like to join a course or prepare for an exam? Contact KMT Center directly via WhatsApp, phone, or email.",
+      },
+      legal: {
+        title: "Legal notice",
+        body: "Legally reviewed information will be added before publication.",
+      },
+      privacy: {
+        title: "Privacy",
+        body: "The policy will be adapted to the services and data processing actually used.",
+      },
+    },
+    notFound: {
+      title: "Page not found",
+      body: "This page could not be found.",
+      home: "Back to home",
+    },
+  },
+} as const satisfies Record<Locale, UiCopy>;

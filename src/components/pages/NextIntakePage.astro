@@ -1,0 +1,59 @@
+---
+import { routes } from "../../config/routes";
+import { siteConfig } from "../../config/site";
+import { currentIntake } from "../../data/intakes";
+import { ui } from "../../i18n/ui";
+import { formatLocalizedDate } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { Locale } from "../../types/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = ui[locale].nextIntake;
+const whatsappUrl = `https://wa.me/${siteConfig.whatsappInternational}?text=${encodeURIComponent(
+  ui[locale].contact.whatsappMessage,
+)}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.pageTitle}
+  description={copy.introduction}
+  languagePaths={routes.nextIntake}
+>
+  <section class="section intake-page">
+    <div class="container intake-page-grid">
+      <div class="intake-page-copy">
+        <h1 class="section-title">{copy.pageTitle}</h1>
+        <p class="course-lead">{copy.introduction}</p>
+        <p class="intake-date intake-date-large">
+          <span>{copy.startsOn}</span>
+          <strong>{formatLocalizedDate(currentIntake.startDate, locale)}</strong>
+        </p>
+        <div class="hero-actions">
+          <a class="button" href={whatsappUrl}>
+            {copy.enroll}
+          </a>
+          <a class="button button-secondary button-on-light" href={currentIntake.flyer.originalSrc}>
+            {copy.viewFlyer}
+          </a>
+        </div>
+      </div>
+      <figure class="flyer-figure">
+        <a href={currentIntake.flyer.originalSrc}>
+          <img
+            src={currentIntake.flyer.src}
+            width={currentIntake.flyer.width}
+            height={currentIntake.flyer.height}
+            alt={currentIntake.flyer.alt[locale]}
+            decoding="async"
+          />
+        </a>
+        <figcaption>{copy.flyerCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+</BaseLayout>

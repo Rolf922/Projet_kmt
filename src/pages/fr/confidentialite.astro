@@ -1,9 +1,13 @@
 ---
 import InfoPage from "../../components/pages/InfoPage.astro";
+import { routes } from "../../config/routes";
+import { ui } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const locale = "fr";
+const copy = ui[locale].pages.privacy;
 ---
 
-<BaseLayout locale="fr" title="Confidentialité" alternateUrl="/datenschutz/">
-  <InfoPage title="Confidentialité" body="La politique sera adaptée aux services et traitements de données réellement utilisés." />
+<BaseLayout locale={locale} title={copy.title} languagePaths={routes.privacy}>
+  <InfoPage title={copy.title} body={copy.body} />
 </BaseLayout>
-

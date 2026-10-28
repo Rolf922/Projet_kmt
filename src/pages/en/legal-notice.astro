@@ -1,0 +1,13 @@
+---
+import InfoPage from "../../components/pages/InfoPage.astro";
+import { routes } from "../../config/routes";
+import { ui } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const locale = "en";
+const copy = ui[locale].pages.legal;
+---
+
+<BaseLayout locale={locale} title={copy.title} languagePaths={routes.legal}>
+  <InfoPage title={copy.title} body={copy.body} />
+</BaseLayout>

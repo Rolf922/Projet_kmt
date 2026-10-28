@@ -1,9 +1,7 @@
 ---
-import InfoPage from "../../components/pages/InfoPage.astro";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import ExamPreparationPage from "../../components/pages/ExamPreparationPage.astro";
+
+const locale = "fr";
 ---
 
-<BaseLayout locale="fr" title="Préparation aux examens en ligne" alternateUrl="/pruefungsvorbereitung/">
-  <InfoPage title="Préparation aux examens en ligne" body="Les examens, horaires et tarifs seront publiés après confirmation par KMT Center." />
-</BaseLayout>
-
+<ExamPreparationPage locale={locale} />

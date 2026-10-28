@@ -4,23 +4,24 @@ import Footer from "../components/layout/Footer.astro";
 import ContactWidget from "../components/contact/ContactWidget.astro";
 import { routes } from "../config/routes";
 import { ui } from "../i18n/ui";
-import type { Locale } from "../types/site";
+import { locales, type Locale, type RouteDefinition } from "../types/site";
 import "../styles/global.css";
 
 interface Props {
   locale: Locale;
   title?: string;
   description?: string;
-  alternateUrl?: string;
+  languagePaths?: RouteDefinition;
 }
 
 const {
   locale,
   title = "KMT Center",
   description = ui[locale].siteDescription,
-  alternateUrl = routes.home[locale === "de" ? "fr" : "de"],
+  languagePaths = routes.home,
 } = Astro.props;
 
+const copy = ui[locale];
 const pageTitle = title === "KMT Center" ? title : `${title} | KMT Center`;
 ---
 
@@ -31,14 +32,17 @@ const pageTitle = title === "KMT Center" ? title : `${title} | KMT Center`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#090909" />
-    <link rel="alternate" hreflang={locale === "de" ? "fr" : "de"} href={alternateUrl} />
+    {locales.map((alternateLocale) => (
+      <link rel="alternate" hreflang={alternateLocale} href={languagePaths[alternateLocale]} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={languagePaths.de} />
     <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip-link" href="#main-content">
-      {locale === "de" ? "Zum Inhalt springen" : "Aller au contenu"}
+      {copy.skipLink}
     </a>
-    <Header locale={locale} alternateUrl={alternateUrl} />
+    <Header locale={locale} languagePaths={languagePaths} />
     <main id="main-content">
       <slot />
     </main>
@@ -46,4 +50,3 @@ const pageTitle = title === "KMT Center" ? title : `${title} | KMT Center`;
     <ContactWidget locale={locale} />
   </body>
 </html>
-

@@ -1,7 +1,8 @@
 export const siteConfig = {
   name: "KMT Center",
-  phoneDisplay: "+49 176 76544632",
-  phoneInternational: "4917676544632",
+  phoneDisplay: "+90 505 266 56 19",
+  phoneInternational: "905052665619",
+  whatsappInternational: "905052665619",
   email: "contactkmt.langue@gmail.com",
   socialLinks: {
     instagram: null,
@@ -13,7 +14,6 @@ export const siteConfig = {
 export const paymentConfig = {
   enabled: false,
   currency: "XAF",
-  enrollmentFeeFcfa: 10_000,
+  enrollmentFeeFcfa: null,
   providers: [],
 } as const;
-

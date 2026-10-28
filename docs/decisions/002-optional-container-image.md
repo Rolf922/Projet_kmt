@@ -27,4 +27,3 @@ current Cloudflare deployment path.
 - NGINX provides predictable static routing, caching, compression, and a health check.
 - When authenticated server-rendered pages are introduced, this image must be reviewed;
   the static NGINX runtime will not execute Astro server code.
-

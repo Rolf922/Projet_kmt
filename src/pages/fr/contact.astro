@@ -1,9 +1,7 @@
 ---
-import InfoPage from "../../components/pages/InfoPage.astro";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactPage from "../../components/pages/ContactPage.astro";
+
+const locale = "fr";
 ---
 
-<BaseLayout locale="fr" title="Contact" alternateUrl="/kontakt/">
-  <InfoPage title="Contact" body="Le formulaire destiné aux nouveaux élèves et la demande de rappel seront ajoutés ici." />
-</BaseLayout>
-
+<ContactPage locale={locale} />

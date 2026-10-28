@@ -1,14 +1,36 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { routes } from "../config/routes";
+import { ui } from "../i18n/ui";
+import { locales } from "../types/site";
 ---
 
-<BaseLayout locale="de" title="Seite nicht gefunden">
+<BaseLayout locale="de" title="404" languagePaths={routes.home}>
   <section class="section">
     <div class="container">
       <h1 class="section-title">404</h1>
-      <p>Diese Seite wurde nicht gefunden.</p>
-      <a href="/">Zur Startseite</a>
+      {locales.map((locale) => (
+        <div data-not-found-copy={locale} hidden={locale !== "de"} lang={locale}>
+          <h2>{ui[locale].notFound.title}</h2>
+          <p>{ui[locale].notFound.body}</p>
+          <a href={routes.home[locale]}>{ui[locale].notFound.home}</a>
+        </div>
+      ))}
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  const path = window.location.pathname;
+  const activeLocale =
+    path === "/fr" || path.startsWith("/fr/")
+      ? "fr"
+      : path === "/en" || path.startsWith("/en/")
+        ? "en"
+        : "de";
+
+  document.documentElement.lang = activeLocale;
+  document.querySelectorAll<HTMLElement>("[data-not-found-copy]").forEach((element) => {
+    element.hidden = element.dataset.notFoundCopy !== activeLocale;
+  });
+</script>

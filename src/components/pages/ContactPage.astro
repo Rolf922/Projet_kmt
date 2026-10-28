@@ -1,0 +1,46 @@
+---
+import { routes } from "../../config/routes";
+import { siteConfig } from "../../config/site";
+import { ui } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { Locale } from "../../types/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = ui[locale];
+const pageCopy = copy.pages.contact;
+const whatsappUrl = `https://wa.me/${siteConfig.whatsappInternational}?text=${encodeURIComponent(
+  copy.contact.whatsappMessage,
+)}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={pageCopy.title}
+  description={pageCopy.body}
+  languagePaths={routes.contact}
+>
+  <section class="section contact-page">
+    <div class="container narrow-container">
+      <h1 class="section-title">{pageCopy.title}</h1>
+      <p class="course-lead">{pageCopy.body}</p>
+      <div class="contact-page-options">
+        <a class="card contact-page-option" href={whatsappUrl}>
+          <span>WhatsApp</span>
+          <strong>{siteConfig.phoneDisplay}</strong>
+        </a>
+        <a class="card contact-page-option" href={`tel:+${siteConfig.phoneInternational}`}>
+          <span>{copy.contact.callback}</span>
+          <strong>{siteConfig.phoneDisplay}</strong>
+        </a>
+        <a class="card contact-page-option" href={`mailto:${siteConfig.email}`}>
+          <span>E-mail</span>
+          <strong>{siteConfig.email}</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

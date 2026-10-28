@@ -1,6 +1,7 @@
 ---
 import { routes } from "../../config/routes";
-import { formatFcfa } from "../../i18n/utils";
+import { ui } from "../../i18n/ui";
+import { formatFcfa, formatNumber } from "../../i18n/utils";
 import type { Course, Locale } from "../../types/site";
 
 interface Props {
@@ -9,21 +10,22 @@ interface Props {
 }
 
 const { course, locale } = Astro.props;
+const copy = ui[locale].courses;
 const basePath = routes.courses[locale];
 const detailUrl = `${basePath}${course.level.toLowerCase()}/`;
 ---
 
 <article class:list={["card", { "card-featured": course.featured }]}>
   <h3 class="course-level">{course.level}</h3>
+  <p class="course-level-name">{course.levelName[locale]}</p>
   <p>{course.description[locale]}</p>
-  <p>{course.durationMonths} {locale === "de" ? "Monate" : "mois"}</p>
+  <p>
+    {formatNumber(course.durationMonths, locale)} {copy.months}
+  </p>
   <p>
     <strong>
-      {course.priceFcfa === null
-        ? locale === "de" ? "Auf Anfrage" : "Sur demande"
-        : formatFcfa(course.priceFcfa, locale)}
+      {course.priceFcfa === null ? copy.uponRequest : formatFcfa(course.priceFcfa, locale)}
     </strong>
   </p>
-  <a href={detailUrl}>{locale === "de" ? "Kursdetails" : "Détails du cours"}</a>
+  <a href={detailUrl}>{copy.details}</a>
 </article>
-

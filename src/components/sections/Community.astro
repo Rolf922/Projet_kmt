@@ -1,20 +1,22 @@
 ---
+import { ui } from "../../i18n/ui";
 import type { Locale } from "../../types/site";
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+}
 const { locale } = Astro.props;
-const de = locale === "de";
+const copy = ui[locale].community;
 ---
 
 <section class="section section-dark">
   <div class="container split-grid">
     <article class="card card-featured">
-      <h2>{de ? "Gemeinsam dranbleiben." : "Avancer ensemble."}</h2>
-      <p>{de ? "Fragen stellen, Materialien erhalten und mit deiner Gruppe verbunden bleiben." : "Pose tes questions, reçois tes supports et reste en contact avec ton groupe."}</p>
+      <h2>{copy.title}</h2>
+      <p>{copy.description}</p>
     </article>
     <article class="card">
-      <small>{de ? "Stimmen aus der Community" : "La communauté témoigne"}</small>
-      <p>{de ? "Echte Erfahrungsberichte werden vor der Veröffentlichung ergänzt." : "De vrais témoignages seront ajoutés avant la publication."}</p>
+      <small>{copy.testimonialLabel}</small>
+      <p>{copy.testimonialPlaceholder}</p>
     </article>
   </div>
 </section>
-

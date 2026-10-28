@@ -1,21 +1,22 @@
 ---
 import { routes } from "../../config/routes";
+import { currentIntake } from "../../data/intakes";
 import { ui } from "../../i18n/ui";
-import type { Locale } from "../../types/site";
+import { locales, type Locale, type RouteDefinition } from "../../types/site";
 
 interface Props {
   locale: Locale;
-  alternateUrl: string;
+  languagePaths: RouteDefinition;
 }
 
-const { locale, alternateUrl } = Astro.props;
+const { locale, languagePaths } = Astro.props;
 const copy = ui[locale];
 ---
 
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href={routes.home[locale]} aria-label="KMT Center">
-      KMT <span>CENTER</span>
+      <img src="/images/kmt-logo.webp" width="308" height="166" alt="KMT Center" decoding="async" />
     </a>
 
     <button
@@ -33,12 +34,24 @@ const copy = ui[locale];
       <a href={`${routes.home[locale]}#warum`}>{copy.nav.why}</a>
       <a href={routes.courses[locale]}>{copy.nav.courses}</a>
       <a href={routes.examPreparation[locale]}>{copy.nav.exams}</a>
+      {currentIntake.active && <a href={routes.nextIntake[locale]}>{copy.nav.nextIntake}</a>}
       <a href={routes.about[locale]}>{copy.nav.about}</a>
       <a href={routes.contact[locale]}>{copy.nav.contact}</a>
-      <a href={alternateUrl} hreflang={locale === "de" ? "fr" : "de"}>
-        {locale === "de" ? "FR" : "DE"}
+      <div class="language-switcher" aria-label={copy.languageSwitcherLabel}>
+        {locales.map((targetLocale) => (
+          <a
+            href={languagePaths[targetLocale]}
+            hreflang={targetLocale}
+            lang={targetLocale}
+            aria-current={targetLocale === locale ? "page" : undefined}
+          >
+            {targetLocale.toUpperCase()}
+          </a>
+        ))}
+      </div>
+      <a class="button" href={routes.contact[locale]}>
+        {copy.enroll}
       </a>
-      <a class="button" href={routes.contact[locale]}>{copy.enroll}</a>
     </nav>
   </div>
 </header>
@@ -53,4 +66,3 @@ const copy = ui[locale];
     navigation?.setAttribute("data-open", String(!isOpen));
   });
 </script>
-

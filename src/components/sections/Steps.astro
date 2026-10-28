@@ -1,19 +1,23 @@
 ---
+import { ui } from "../../i18n/ui";
 import type { Locale } from "../../types/site";
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+}
 const { locale } = Astro.props;
-const de = locale === "de";
-const steps = de
-  ? ["Niveau wählen", "Per WhatsApp anmelden", "Zugang erhalten", "Online lernen"]
-  : ["Choisir son niveau", "S’inscrire par WhatsApp", "Recevoir son accès", "Apprendre en ligne"];
+const copy = ui[locale].steps;
 ---
 
 <section class="section" style="background: var(--color-accent)">
   <div class="container">
-    <h2 class="section-title">{de ? "In 4 Schritten im Kurs" : "Commencer en 4 étapes"}</h2>
+    <h2 class="section-title">{copy.title}</h2>
     <div class="step-grid">
-      {steps.map((step, index) => <div class="card"><small>0{index + 1}</small><h3>{step}</h3></div>)}
+      {copy.items.map((step, index) => (
+        <div class="card">
+          <small>0{index + 1}</small>
+          <h3>{step}</h3>
+        </div>
+      ))}
     </div>
   </div>
 </section>
-

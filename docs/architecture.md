@@ -31,16 +31,16 @@ alternative hosting, but it is not required for direct Cloudflare deployment.
 
 ## Boundaries
 
-| Area | Initial implementation | Later extension |
-| --- | --- | --- |
-| Public pages | Static Astro pages in German, French, and English | Remain static where possible |
-| Course catalogue | Typed local data | Optional admin-managed data |
-| Contact | `mailto`, WhatsApp, static forms | Server action + Resend + Turnstile |
-| Mobile Money | Disabled configuration | Instructions + manual verification |
-| Student account | Not implemented | Supabase Auth |
-| Student data | Not stored | Supabase PostgreSQL with RLS |
-| Admin | Not implemented | Restricted payment/enrolment dashboard |
-| Container | Static NGINX image | Reassess when SSR/authentication is added |
+| Area             | Initial implementation                            | Later extension                           |
+| ---------------- | ------------------------------------------------- | ----------------------------------------- |
+| Public pages     | Static Astro pages in German, French, and English | Remain static where possible              |
+| Course catalogue | Typed local data                                  | Optional admin-managed data               |
+| Contact          | `mailto`, WhatsApp, static forms                  | Server action + Resend + Turnstile        |
+| Mobile Money     | Disabled configuration                            | Instructions + manual verification        |
+| Student account  | Not implemented                                   | Supabase Auth                             |
+| Student data     | Not stored                                        | Supabase PostgreSQL with RLS              |
+| Admin            | Not implemented                                   | Restricted payment/enrolment dashboard    |
+| Container        | Static NGINX image                                | Reassess when SSR/authentication is added |
 
 ## Payment state model
 

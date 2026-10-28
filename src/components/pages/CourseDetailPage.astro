@@ -1,0 +1,88 @@
+---
+import { routes } from "../../config/routes";
+import { siteConfig } from "../../config/site";
+import { ui } from "../../i18n/ui";
+import { formatFcfa, formatNumber, getCourseLanguagePaths } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { Course, Locale } from "../../types/site";
+
+interface Props {
+  locale: Locale;
+  course: Course;
+}
+
+const { locale, course } = Astro.props;
+const copy = ui[locale].courses;
+const title = `${copy.namePrefix} ${course.level} — ${course.levelName[locale]}`;
+const whatsappMessage = `${ui[locale].contact.whatsappMessage} ${copy.namePrefix} ${course.level}.`;
+const whatsappUrl = `https://wa.me/${siteConfig.whatsappInternational}?text=${encodeURIComponent(whatsappMessage)}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={course.description[locale]}
+  languagePaths={getCourseLanguagePaths(course.level)}
+>
+  <section class="section section-dark course-detail-hero">
+    <div class="container course-detail-heading">
+      <a class="back-link" href={routes.courses[locale]}>
+        ← {copy.backToCourses}
+      </a>
+      <p class="course-level-name">
+        {copy.levelLabel} {course.level}
+      </p>
+      <h1 class="section-title">{course.levelName[locale]}</h1>
+      <p class="course-lead">{course.overview[locale]}</p>
+      <a class="button" href={whatsappUrl}>
+        {copy.enroll}
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container course-detail-grid">
+      <dl class="course-facts">
+        <div>
+          <dt>{copy.durationLabel}</dt>
+          <dd>
+            {formatNumber(course.durationMonths, locale)} {copy.months}
+          </dd>
+        </div>
+        <div>
+          <dt>{copy.priceLabel}</dt>
+          <dd>
+            {course.priceFcfa === null ? copy.uponRequest : formatFcfa(course.priceFcfa, locale)}
+          </dd>
+        </div>
+        <div>
+          <dt>{copy.formatLabel}</dt>
+          <dd>{copy.liveOnline}</dd>
+        </div>
+        <div>
+          <dt>{copy.platformsLabel}</dt>
+          <dd>{copy.platforms}</dd>
+        </div>
+      </dl>
+
+      <div class="course-detail-content">
+        <section aria-labelledby="course-goals">
+          <h2 id="course-goals">{copy.goalsTitle}</h2>
+          <ul class="check-list">
+            {course.outcomes[locale].map((outcome) => (
+              <li>{outcome}</li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="course-included">
+          <h2 id="course-included">{copy.includedTitle}</h2>
+          <ul class="check-list">
+            {copy.included.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

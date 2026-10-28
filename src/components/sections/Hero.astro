@@ -1,29 +1,42 @@
 ---
 import { routes } from "../../config/routes";
 import { siteConfig } from "../../config/site";
+import { ui } from "../../i18n/ui";
 import type { Locale } from "../../types/site";
 
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+}
 const { locale } = Astro.props;
-const de = locale === "de";
-const whatsappUrl = `https://wa.me/${siteConfig.phoneInternational}`;
+const copy = ui[locale].hero;
+const whatsappUrl = `https://wa.me/${siteConfig.whatsappInternational}`;
 ---
 
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <h1>{de ? "Deutsch lernen. Online. Persönlich." : "Apprendre l’allemand. En ligne. Ensemble."}</h1>
-      <p>
-        {de
-          ? "Bei KMT Center lernst du Deutsch einfach online – in kleinen Gruppen, mit engagierten Lehrkräften, von A1 bis C1."
-          : "Chez KMT Center, apprends l’allemand en ligne, en petits groupes et avec des enseignants engagés, du niveau A1 au C1."}
-      </p>
+      <h1>{copy.title}</h1>
+      <p>{copy.introduction}</p>
       <div class="hero-actions">
-        <a class="button" href={routes.courses[locale]}>{de ? "Online-Kurs finden" : "Trouver mon cours"}</a>
-        <a class="button button-secondary" href={whatsappUrl}>{de ? "Per WhatsApp anmelden" : "S’inscrire par WhatsApp"}</a>
+        <a class="button" href={routes.courses[locale]}>
+          {copy.findCourse}
+        </a>
+        <a class="button button-secondary" href={whatsappUrl}>
+          {copy.whatsappEnrollment}
+        </a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true"></div>
+    <picture class="hero-media">
+      <source media="(max-width: 44rem)" srcset="/images/kmt-online-course-banner-640.webp" />
+      <source media="(max-width: 70rem)" srcset="/images/kmt-online-course-banner-960.webp" />
+      <img
+        src="/images/kmt-online-course-banner-1600.webp"
+        width="1600"
+        height="900"
+        alt={copy.bannerAlt}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
   </div>
 </section>
-

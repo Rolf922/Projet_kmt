@@ -1,16 +1,20 @@
 ---
 import { routes } from "../../config/routes";
+import { ui } from "../../i18n/ui";
 import type { Locale } from "../../types/site";
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+}
 const { locale } = Astro.props;
-const de = locale === "de";
+const copy = ui[locale].finalCta;
 ---
 
 <section class="section">
   <div class="container" style="text-align: center">
-    <h2 class="section-title">{de ? "Bereit für dein Deutsch?" : "Prêt à améliorer ton allemand ?"}</h2>
-    <p>{de ? "Finde deinen Online-Kurs und starte mit KMT Center." : "Trouve ton cours en ligne et commence avec KMT Center."}</p>
-    <a class="button" href={routes.contact[locale]}>{de ? "Jetzt anmelden" : "S’inscrire maintenant"}</a>
+    <h2 class="section-title">{copy.title}</h2>
+    <p>{copy.description}</p>
+    <a class="button" href={routes.contact[locale]}>
+      {copy.action}
+    </a>
   </div>
 </section>
-

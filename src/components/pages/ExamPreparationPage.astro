@@ -1,0 +1,91 @@
+---
+import { siteConfig } from "../../config/site";
+import { routes } from "../../config/routes";
+import { examPreparation } from "../../data/exam-preparation";
+import { ui } from "../../i18n/ui";
+import { formatFcfa } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { Locale } from "../../types/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = ui[locale].examPreparation;
+const pageCopy = ui[locale].pages.examPreparation;
+const whatsappUrl = `https://wa.me/${siteConfig.whatsappInternational}?text=${encodeURIComponent(
+  ui[locale].contact.whatsappMessage,
+)}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={pageCopy.title}
+  description={copy.introduction}
+  languagePaths={routes.examPreparation}
+>
+  <section class="section section-dark preparation-hero">
+    <div class="container narrow-container">
+      <h1 class="section-title">{pageCopy.title}</h1>
+      <p class="course-lead">{copy.introduction}</p>
+      <div class="preparation-highlight">
+        <div>
+          <span>{copy.durationLabel}</span>
+          <strong>
+            {examPreparation.durationWeeks} {copy.weeks}
+          </strong>
+        </div>
+        <div>
+          <span>{copy.priceLabel}</span>
+          <strong>{formatFcfa(examPreparation.standardPriceFcfa, locale)}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="content-heading">{copy.levelsTitle}</h2>
+      <div class="preparation-grid">
+        {examPreparation.pricedLevels.map((level) => (
+          <article class="card preparation-card">
+            <h3>{level}</h3>
+            <p>
+              {examPreparation.durationWeeks} {copy.weeks}
+            </p>
+            <strong>{formatFcfa(examPreparation.standardPriceFcfa, locale)}</strong>
+          </article>
+        ))}
+        {examPreparation.requestLevels.map((level) => (
+          <article class="card preparation-card">
+            <h3>{level}</h3>
+            <p>
+              {examPreparation.durationWeeks} {copy.weeks}
+            </p>
+            <strong>{copy.uponRequest}</strong>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-accent">
+    <div class="container split-grid">
+      <div>
+        <h2 class="content-heading">{copy.featuresTitle}</h2>
+        <ul class="check-list">
+          {examPreparation.features[locale].map((feature) => (
+            <li>{feature}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="preparation-cta">
+        <p>{copy.disclaimer}</p>
+        <a class="button button-dark" href={whatsappUrl}>
+          {copy.enroll}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

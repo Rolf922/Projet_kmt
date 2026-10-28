@@ -17,7 +17,7 @@ These instructions apply to the entire repository.
 ## Current project context
 
 - KMT Center is initially an informational website for 100% online German courses.
-- The public experience must be responsive, accessible, fast, SEO-friendly, and available in German and French.
+- The public experience must be responsive, accessible, fast, SEO-friendly, and available in German, French, and English.
 - Core features include course and price information, exam-preparation information, WhatsApp contact, callback/contact forms, and a contact modal.
 - The public site should use Astro as a light organizational layer while keeping the browser output to semantic HTML, custom CSS, and minimal native JavaScript. React is not part of the initial stack.
 - Manual Orange Money and MTN Mobile Money instructions are planned. The website must never claim that a payment succeeded before a KMT administrator verifies it.

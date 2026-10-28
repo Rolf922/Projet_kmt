@@ -1,7 +1,6 @@
 ---
 import { courses } from "../../data/courses";
-import { formatFcfa } from "../../i18n/utils";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import CourseDetailPage from "../../components/pages/CourseDetailPage.astro";
 
 export function getStaticPaths() {
   return courses.map((course) => ({
@@ -11,17 +10,7 @@ export function getStaticPaths() {
 }
 
 const { course } = Astro.props;
+const locale = "de";
 ---
 
-<BaseLayout locale="de" title={`Deutsch ${course.level}`} alternateUrl={`/fr/cours-en-ligne/${course.level.toLowerCase()}/`}>
-  <section class="section">
-    <div class="container">
-      <h1 class="section-title">Deutsch {course.level}</h1>
-      <p>{course.description.de}</p>
-      <p>{course.durationMonths} Monate</p>
-      <p><strong>{course.priceFcfa === null ? "Auf Anfrage" : formatFcfa(course.priceFcfa, "de")}</strong></p>
-      <p>Die ausführlichen Kursinhalte und Termine werden vor der Veröffentlichung ergänzt.</p>
-    </div>
-  </section>
-</BaseLayout>
-
+<CourseDetailPage locale={locale} course={course} />

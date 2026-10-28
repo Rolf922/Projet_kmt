@@ -1,0 +1,16 @@
+---
+import { courses } from "../../../data/courses";
+import CourseDetailPage from "../../../components/pages/CourseDetailPage.astro";
+
+export function getStaticPaths() {
+  return courses.map((course) => ({
+    params: { level: course.level.toLowerCase() },
+    props: { course },
+  }));
+}
+
+const { course } = Astro.props;
+const locale = "en";
+---
+
+<CourseDetailPage locale={locale} course={course} />

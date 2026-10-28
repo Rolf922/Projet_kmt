@@ -10,11 +10,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = ui[locale];
-const whatsappMessage =
-  locale === "de"
-    ? "Hallo KMT Center, ich interessiere mich für einen Online-Deutschkurs."
-    : "Bonjour KMT Center, je souhaite recevoir des informations sur vos cours d’allemand en ligne.";
-const whatsappUrl = `https://wa.me/${siteConfig.phoneInternational}?text=${encodeURIComponent(whatsappMessage)}`;
+const whatsappUrl = `https://wa.me/${siteConfig.whatsappInternational}?text=${encodeURIComponent(copy.contact.whatsappMessage)}`;
 ---
 
 <button class="button contact-trigger" type="button" data-contact-open>
@@ -24,19 +20,27 @@ const whatsappUrl = `https://wa.me/${siteConfig.phoneInternational}?text=${encod
 <dialog class="contact-dialog" data-contact-dialog aria-labelledby="contact-dialog-title">
   <div class="contact-modal">
     <div class="modal-header">
-      <h2 id="contact-dialog-title">{copy.contactTitle}</h2>
-      <button class="modal-close" type="button" aria-label={copy.close} data-contact-close>×</button>
+      <h2 id="contact-dialog-title">{copy.contact.title}</h2>
+      <button class="modal-close" type="button" aria-label={copy.close} data-contact-close>
+        ×
+      </button>
     </div>
     <div class="contact-options">
-      <a class="contact-option" href={`mailto:${siteConfig.email}`}>{copy.existingEmail}</a>
-      <a class="contact-option" href={`${routes.contact[locale]}?type=callback`}>{copy.callback}</a>
-      <a class="contact-option" href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
+      <a class="contact-option" href={`mailto:${siteConfig.email}`}>
+        {copy.contact.existingEmail}
+      </a>
+      <a class="contact-option" href={`${routes.contact[locale]}?type=callback`}>
+        {copy.contact.callback}
+      </a>
+      <a class="contact-option" href={whatsappUrl} target="_blank" rel="noreferrer">
+        WhatsApp
+      </a>
       <a class="contact-option" href={`${routes.contact[locale]}?type=new-student`}>
-        {copy.newStudentForm}
+        {copy.contact.newStudentForm}
       </a>
       <span class="contact-option" aria-disabled="true">
-        <span>{copy.liveSupport}</span>
-        <strong>{copy.unavailable}</strong>
+        <span>{copy.contact.liveSupport}</span>
+        <strong>{copy.contact.unavailable}</strong>
       </span>
     </div>
   </div>
@@ -55,4 +59,3 @@ const whatsappUrl = `https://wa.me/${siteConfig.phoneInternational}?text=${encod
     });
   }
 </script>
-

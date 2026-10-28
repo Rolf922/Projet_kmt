@@ -1,9 +1,13 @@
 ---
 import InfoPage from "../../components/pages/InfoPage.astro";
+import { routes } from "../../config/routes";
+import { ui } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const locale = "fr";
+const copy = ui[locale].pages.legal;
 ---
 
-<BaseLayout locale="fr" title="Mentions légales" alternateUrl="/impressum/">
-  <InfoPage title="Mentions légales" body="Les informations vérifiées juridiquement seront ajoutées avant la publication." />
+<BaseLayout locale={locale} title={copy.title} languagePaths={routes.legal}>
+  <InfoPage title={copy.title} body={copy.body} />
 </BaseLayout>
-
