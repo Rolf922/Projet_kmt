@@ -1,0 +1,89 @@
+---
+import { routes } from "../../config/routes";
+import { ui } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { Locale } from "../../types/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = ui[locale].pages.about;
+---
+
+<BaseLayout locale={locale} title={copy.title} description={copy.lead} languagePaths={routes.about}>
+  <section class="section section-dark about-hero">
+    <div class="container narrow-container">
+      <p class="card-kicker">{copy.eyebrow}</p>
+      <h1 class="section-title">{copy.title}</h1>
+      <p class="about-lead">{copy.lead}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-identity">
+    <div class="container narrow-container about-identity">
+      <h2 id="about-identity" class="content-heading">
+        {copy.identityTitle}
+      </h2>
+      <div class="about-body">
+        {copy.identityBody.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-principles" aria-label={copy.missionTitle}>
+    <div class="container about-principles-grid">
+      <article class="card about-principle-card">
+        <span class="about-card-number" aria-hidden="true">
+          01
+        </span>
+        <h2>{copy.missionTitle}</h2>
+        <p>{copy.missionBody}</p>
+      </article>
+
+      <article class="card about-principle-card">
+        <span class="about-card-number" aria-hidden="true">
+          02
+        </span>
+        <h2>{copy.philosophyTitle}</h2>
+        <p>{copy.philosophyBody}</p>
+      </article>
+
+      <article class="card about-principle-card">
+        <span class="about-card-number" aria-hidden="true">
+          03
+        </span>
+        <h2>{copy.visionTitle}</h2>
+        <p>{copy.visionBody}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-accent" aria-labelledby="about-reasons">
+    <div class="container about-reasons-grid">
+      <div>
+        <p class="card-kicker">KMT Center</p>
+        <h2 id="about-reasons" class="content-heading">
+          {copy.reasonsTitle}
+        </h2>
+        <ul class="check-list about-reasons-list">
+          {copy.reasons.map((reason) => (
+            <li>{reason}</li>
+          ))}
+        </ul>
+        <p class="about-provider-note">{copy.providerNote}</p>
+      </div>
+
+      <aside class="about-closing">
+        <h2>{copy.closingTitle}</h2>
+        <p>{copy.closingBody}</p>
+        <a class="button" href={routes.contact[locale]}>
+          {copy.contactCta}
+        </a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

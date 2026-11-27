@@ -1,5 +1,25 @@
 import type { Locale } from "../types/site";
 
+interface AboutPageCopy {
+  title: string;
+  eyebrow: string;
+  lead: string;
+  identityTitle: string;
+  identityBody: string[];
+  missionTitle: string;
+  missionBody: string;
+  philosophyTitle: string;
+  philosophyBody: string;
+  visionTitle: string;
+  visionBody: string;
+  reasonsTitle: string;
+  reasons: string[];
+  closingTitle: string;
+  closingBody: string;
+  contactCta: string;
+  providerNote: string;
+}
+
 interface UiCopy {
   siteDescription: string;
   skipLink: string;
@@ -109,7 +129,7 @@ interface UiCopy {
   };
   pages: {
     examPreparation: { title: string; body: string };
-    about: { title: string; body: string };
+    about: AboutPageCopy;
     contact: { title: string; body: string };
     legal: { title: string; body: string };
     privacy: { title: string; body: string };
@@ -266,7 +286,35 @@ export const ui = {
       },
       about: {
         title: "Über KMT Center",
-        body: "KMT Center begleitet Deutschlernende von A1 bis C1 mit 100 % online durchgeführten Live-Kursen, klaren Lernmaterialien, persönlicher Unterstützung und gezielter Prüfungsvorbereitung.",
+        eyebrow: "Weil Deutsch ein Leben verändert.",
+        lead: "KMT Center ist ein modernes Online-Sprachlernzentrum für Deutschkurse und gezielte Prüfungsvorbereitung.",
+        identityTitle: "Wer wir sind",
+        identityBody: [
+          "Wir unterstützen Menschen dabei, ihre Deutschkenntnisse zu verbessern, persönliche Ziele zu erreichen und neue berufliche sowie akademische Perspektiven zu entdecken.",
+          "Unsere Live-Online-Kurse reichen regulär von A1 bis B2; C1 ist auf Anfrage verfügbar. Darüber hinaus bereiten wir Lernende gezielt auf die Prüfungsformate von Goethe-Institut, telc, ÖSD, ECL und TestDaF vor.",
+        ],
+        missionTitle: "Unsere Mission",
+        missionBody:
+          "Sprache öffnet Türen. Deshalb vermitteln wir nicht nur Deutsch, sondern stärken unsere Lernenden darin, selbstbewusst zu kommunizieren, Herausforderungen zu meistern und ihre Zukunft aktiv zu gestalten.",
+        philosophyTitle: "Unsere Lernphilosophie",
+        philosophyBody:
+          "Die Lernenden stehen bei uns im Mittelpunkt. Strukturierter Live-Unterricht, praxisnahe Übungen, persönliche Begleitung und klare Lernziele helfen dabei, Deutsch im Alltag, im Studium und im Beruf sicher anzuwenden.",
+        visionTitle: "Unsere Vision",
+        visionBody:
+          "Wir bauen eine starke Lerngemeinschaft auf, in der motivierte Deutschlernende sich sprachlich und persönlich weiterentwickeln und ihre Ziele mit Disziplin, Engagement und der richtigen Unterstützung erreichen.",
+        reasonsTitle: "Warum KMT Center?",
+        reasons: [
+          "Live-Online-Deutschkurse von A1 bis B2; C1 auf Anfrage",
+          "Gezielte Vorbereitung auf anerkannte Prüfungsformate",
+          "Klare Lernziele und strukturierter Unterricht",
+          "Praxisorientierte Übungen für Alltag, Studium und Beruf",
+          "Persönliche Begleitung und kontinuierliche Unterstützung",
+        ],
+        closingTitle: "Mehr als Deutsch lernen. Zukunft gestalten.",
+        closingBody: "Lerne Deutsch. Entwickle dich weiter. Gestalte deine Zukunft.",
+        contactCta: "Mit uns sprechen",
+        providerNote:
+          "Die genannten Prüfungsanbieter sind unabhängige Institutionen. Ihre Nennung beschreibt die Prüfungsformate, auf die KMT Center vorbereitet, und bedeutet keine offizielle Partnerschaft.",
       },
       contact: {
         title: "Kontakt",
@@ -438,7 +486,35 @@ export const ui = {
       },
       about: {
         title: "À propos de KMT Center",
-        body: "KMT Center accompagne les apprenants du niveau A1 au C1 grâce à des cours d’allemand 100 % en ligne et en direct, des supports clairs, un suivi personnel et une préparation ciblée aux examens.",
+        eyebrow: "Parce que l’allemand peut changer une vie.",
+        lead: "KMT Center est un centre moderne d’apprentissage en ligne, spécialisé dans les cours d’allemand et la préparation ciblée aux examens.",
+        identityTitle: "Qui sommes-nous ?",
+        identityBody: [
+          "Nous aidons nos apprenants à améliorer leur allemand, à atteindre leurs objectifs personnels et à découvrir de nouvelles perspectives professionnelles et universitaires.",
+          "Nos cours en ligne et en direct couvrent régulièrement les niveaux A1 à B2 ; le niveau C1 est proposé sur demande. Nous préparons également aux formats d’examen du Goethe-Institut, de telc, de l’ÖSD, de l’ECL et du TestDaF.",
+        ],
+        missionTitle: "Notre mission",
+        missionBody:
+          "Une langue ouvre des portes. Notre mission ne consiste donc pas seulement à enseigner l’allemand, mais aussi à aider chacun à communiquer avec assurance, à surmonter les difficultés et à construire activement son avenir.",
+        philosophyTitle: "Notre approche pédagogique",
+        philosophyBody:
+          "L’apprenant est au centre de notre méthode. Des cours structurés en direct, des exercices pratiques, un accompagnement personnel et des objectifs clairs permettent d’utiliser l’allemand avec confiance au quotidien, dans les études et au travail.",
+        visionTitle: "Notre vision",
+        visionBody:
+          "Nous voulons construire une communauté d’apprentissage forte, où chaque personne motivée peut progresser sur les plans linguistique et personnel grâce à la discipline, à l’engagement et à un accompagnement adapté.",
+        reasonsTitle: "Pourquoi choisir KMT Center ?",
+        reasons: [
+          "Cours d’allemand en ligne et en direct de A1 à B2 ; C1 sur demande",
+          "Préparation ciblée à des formats d’examens reconnus",
+          "Objectifs clairs et cours structurés",
+          "Exercices pratiques pour le quotidien, les études et le travail",
+          "Suivi personnel et accompagnement continu",
+        ],
+        closingTitle: "Plus qu’apprendre l’allemand : construire son avenir.",
+        closingBody: "Apprends l’allemand. Progresse. Construis ton avenir.",
+        contactCta: "Échanger avec nous",
+        providerNote:
+          "Les organismes d’examen cités sont des institutions indépendantes. Leur mention indique les formats auxquels KMT Center prépare et ne constitue pas une affiliation officielle.",
       },
       contact: {
         title: "Contact",
@@ -603,7 +679,35 @@ export const ui = {
       },
       about: {
         title: "About KMT Center",
-        body: "KMT Center supports learners from A1 to C1 through 100% online live German courses, clear learning materials, personal guidance, and focused exam preparation.",
+        eyebrow: "Because German can change a life.",
+        lead: "KMT Center is a modern online language-learning centre specialising in German courses and focused exam preparation.",
+        identityTitle: "Who we are",
+        identityBody: [
+          "We help learners improve their German, achieve personal goals, and discover new professional and academic opportunities.",
+          "Our live online courses regularly cover levels A1 to B2, with C1 available on request. We also provide focused preparation for Goethe-Institut, telc, ÖSD, ECL, and TestDaF exam formats.",
+        ],
+        missionTitle: "Our mission",
+        missionBody:
+          "Language opens doors. We therefore do more than teach German: we help learners communicate with confidence, overcome challenges, and take an active role in shaping their future.",
+        philosophyTitle: "Our learning approach",
+        philosophyBody:
+          "Learners are at the heart of our approach. Structured live teaching, practical exercises, personal guidance, and clear learning goals build the confidence to use German in everyday life, education, and the workplace.",
+        visionTitle: "Our vision",
+        visionBody:
+          "We aim to build a strong learning community where motivated German learners can grow both linguistically and personally through discipline, commitment, and the right support.",
+        reasonsTitle: "Why KMT Center?",
+        reasons: [
+          "Live online German courses from A1 to B2, with C1 on request",
+          "Focused preparation for recognised exam formats",
+          "Clear learning goals and structured teaching",
+          "Practical exercises for everyday, academic, and professional settings",
+          "Personal guidance and continuous support",
+        ],
+        closingTitle: "More than learning German. Shape your future.",
+        closingBody: "Learn German. Keep growing. Shape your future.",
+        contactCta: "Talk to us",
+        providerNote:
+          "The exam providers named are independent institutions. Their inclusion describes the formats KMT Center prepares learners for and does not imply an official affiliation.",
       },
       contact: {
         title: "Contact",

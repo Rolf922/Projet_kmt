@@ -564,6 +564,127 @@ img {
   color: var(--color-text-muted);
 }
 
+.about-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-hero::after {
+  position: absolute;
+  right: -10rem;
+  bottom: -17rem;
+  width: 30rem;
+  height: 30rem;
+  border: 5rem solid rgb(255 171 30 / 16%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.about-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about-lead {
+  max-width: 48rem;
+  margin: 2rem 0 0;
+  color: #c8c5c0;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+}
+
+.about-identity {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.6fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.about-body {
+  color: var(--color-text-muted);
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+}
+
+.about-body p:first-child {
+  margin-top: 0;
+}
+
+.about-principles {
+  padding-top: 0;
+}
+
+.about-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.about-principle-card {
+  display: grid;
+  align-content: start;
+  min-height: 22rem;
+}
+
+.about-card-number {
+  color: var(--color-accent-strong);
+  font-size: 0.825rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.about-principle-card h2 {
+  margin: auto 0 1rem;
+  padding-top: 4rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.05;
+}
+
+.about-principle-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.about-reasons-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  align-items: start;
+  gap: clamp(2rem, 8vw, 8rem);
+}
+
+.about-reasons-list {
+  margin-top: 2rem;
+}
+
+.about-provider-note {
+  max-width: 48rem;
+  margin-top: 2rem;
+  color: rgb(9 9 9 / 68%);
+  font-size: 0.875rem;
+}
+
+.about-closing {
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.about-closing h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.about-closing p {
+  color: #c8c5c0;
+  font-size: 1.1rem;
+}
+
+.about-closing .button {
+  margin-top: 1rem;
+}
+
 .site-footer {
   padding-block: 2rem;
   background: var(--color-ink);
@@ -687,8 +808,24 @@ img {
   .course-detail-grid,
   .intake-page-grid,
   .intake-summary-grid,
-  .preparation-grid {
+  .preparation-grid,
+  .about-identity,
+  .about-principles-grid,
+  .about-reasons-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-principle-card {
+    min-height: auto;
+  }
+
+  .about-principle-card h2 {
+    padding-top: 2.5rem;
+  }
+
+  .about-hero::after {
+    right: -13rem;
+    bottom: -18rem;
   }
 
   .hero {
