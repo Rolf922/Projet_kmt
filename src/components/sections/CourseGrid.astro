@@ -1,22 +1,45 @@
 ---
 import CourseCard from "../ui/CourseCard.astro";
-import { courses } from "../../data/courses";
+import { routes } from "../../config/routes";
+import { courses, personalizedCourseMonthlyPriceFcfa } from "../../data/courses";
 import { ui } from "../../i18n/ui";
+import { formatFcfa } from "../../i18n/utils";
 import type { Locale } from "../../types/site";
+
 interface Props {
   locale: Locale;
+  asPage?: boolean;
 }
-const { locale } = Astro.props;
-const copy = ui[locale].courses;
+
+const { locale, asPage = false } = Astro.props;
+const { courses: copy, nav } = ui[locale];
+const Heading = asPage ? "h1" : "h2";
+const PersonalizedHeading = asPage ? "h2" : "h3";
 ---
 
 <section class="section section-dark">
   <div class="container">
-    <h2 class="section-title">{copy.sectionTitle}</h2>
+    <Heading class="section-title">{asPage ? copy.indexTitle : copy.sectionTitle}</Heading>
     <div class="course-grid">
       {courses.map((course) => (
         <CourseCard course={course} locale={locale} />
       ))}
     </div>
+    <article class="card personalized-course">
+      <PersonalizedHeading>{copy.personalized.title}</PersonalizedHeading>
+      <p>{copy.personalized.description}</p>
+      <p>
+        <strong>
+          {`${formatFcfa(personalizedCourseMonthlyPriceFcfa, locale)} ${copy.personalized.perMonth}`}
+        </strong>
+      </p>
+      <a href={routes.contact[locale]}>{nav.contact}</a>
+    </article>
   </div>
 </section>
+
+<style>
+  .personalized-course {
+    margin-top: 1.5rem;
+  }
+</style>

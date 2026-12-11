@@ -2,6 +2,7 @@
 import { routes } from "../../config/routes";
 import { examPreparation } from "../../data/exam-preparation";
 import { ui } from "../../i18n/ui";
+import { formatFcfa } from "../../i18n/utils";
 import type { Locale } from "../../types/site";
 interface Props {
   locale: Locale;
@@ -22,7 +23,9 @@ const copy = ui[locale].examPreparation;
       <p class="metric-value">
         {examPreparation.durationWeeks} {copy.weeks}
       </p>
-      <p>{copy.priceNotice}</p>
+      <p>
+        {copy.priceNotice.replace("{price}", formatFcfa(examPreparation.standardPriceFcfa, locale))}
+      </p>
     </div>
   </div>
 </section>

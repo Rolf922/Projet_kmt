@@ -1,5 +1,7 @@
 import type { Course } from "../types/site";
 
+export const personalizedCourseMonthlyPriceFcfa = 100_000;
+
 export const courses: Course[] = [
   {
     level: "A1",

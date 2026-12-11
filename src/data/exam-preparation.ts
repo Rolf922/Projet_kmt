@@ -1,8 +1,8 @@
 import type { LocalizedStringList } from "../types/site";
 
 export const examPreparation = {
-  durationWeeks: 6,
-  standardPriceFcfa: 45_000,
+  durationWeeks: 4,
+  standardPriceFcfa: 50_000,
   pricedLevels: ["A1", "A2", "B1", "B2"],
   requestLevels: ["C1/TestDaF"],
   features: {
