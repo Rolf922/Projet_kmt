@@ -44,6 +44,7 @@ interface UiCopy {
   courses: {
     sectionTitle: string;
     indexTitle: string;
+    personalized: { title: string; description: string; perMonth: string };
     months: string;
     uponRequest: string;
     details: string;
@@ -184,6 +185,12 @@ export const ui = {
     courses: {
       sectionTitle: "Dein Niveau. Dein nächster Schritt.",
       indexTitle: "Online-Deutschkurse",
+      personalized: {
+        title: "Individuelle Deutschkurse",
+        description:
+          "Lerne online mit Inhalten, die zu deinen Zielen und deinem Sprachniveau passen.",
+        perMonth: "pro Monat",
+      },
       months: "Monate",
       uponRequest: "Auf Anfrage",
       details: "Kursdetails",
@@ -210,15 +217,14 @@ export const ui = {
       sectionTitle: "Online-Prüfungsvorbereitung",
       introduction: "Realistische Simulationen, strukturierte Übungen und persönliches Feedback.",
       requestInformation: "Informationen anfragen",
-      priceNotice: "A1 bis B2: 45.000 FCFA · C1/TestDaF: auf Anfrage",
+      priceNotice: "A1 bis B2: {price} · C1/TestDaF: auf Anfrage",
       durationLabel: "Dauer",
       weeks: "Wochen",
-      priceLabel: "Preis",
+      priceLabel: "Preis (A1 bis B2)",
       uponRequest: "Auf Anfrage",
       levelsTitle: "Prüfungsvorbereitung nach Niveau",
       featuresTitle: "Darauf bereitest du dich vor",
-      disclaimer:
-        "Die Vorbereitung unterstützt dich gezielt bei deiner Prüfung. Ein Prüfungserfolg kann nicht garantiert werden.",
+      disclaimer: "Die Vorbereitung unterstützt dich gezielt bei deiner Prüfung.",
       enroll: "Vorbereitung über WhatsApp anfragen",
     },
     nextIntake: {
@@ -350,6 +356,12 @@ export const ui = {
     courses: {
       sectionTitle: "Ton niveau. Ta prochaine étape.",
       indexTitle: "Cours d’allemand en ligne",
+      personalized: {
+        title: "Cours personnalisés",
+        description:
+          "Apprends l’allemand en ligne avec un programme adapté à tes objectifs et à ton niveau.",
+        perMonth: "par mois",
+      },
       months: "mois",
       uponRequest: "Sur demande",
       details: "Détails du cours",
@@ -377,15 +389,14 @@ export const ui = {
       introduction:
         "Des simulations réalistes, des exercices structurés et des retours personnalisés.",
       requestInformation: "Demander des informations",
-      priceNotice: "A1 à B2 : 45 000 FCFA · C1/TestDaF : sur demande",
+      priceNotice: "A1 à B2 : {price} · C1/TestDaF : sur demande",
       durationLabel: "Durée",
       weeks: "semaines",
-      priceLabel: "Tarif",
+      priceLabel: "Tarif (A1 à B2)",
       uponRequest: "Sur demande",
       levelsTitle: "Préparation selon ton examen",
       featuresTitle: "Ce que comprend la préparation",
-      disclaimer:
-        "La préparation t’accompagne de façon ciblée, mais ne peut pas garantir la réussite à l’examen.",
+      disclaimer: "La préparation t’accompagne de façon ciblée.",
       enroll: "Demander la préparation sur WhatsApp",
     },
     nextIntake: {
@@ -522,6 +533,11 @@ export const ui = {
     courses: {
       sectionTitle: "Your level. Your next step.",
       indexTitle: "Online German courses",
+      personalized: {
+        title: "Personalised German courses",
+        description: "Learn German online with a programme tailored to your goals and level.",
+        perMonth: "per month",
+      },
       months: "months",
       uponRequest: "On request",
       details: "Course details",
@@ -548,15 +564,14 @@ export const ui = {
       sectionTitle: "Online exam preparation",
       introduction: "Realistic simulations, structured exercises, and personal feedback.",
       requestInformation: "Request information",
-      priceNotice: "A1 to B2: 45,000 FCFA · C1/TestDaF: on request",
+      priceNotice: "A1 to B2: {price} · C1/TestDaF: on request",
       durationLabel: "Duration",
       weeks: "weeks",
-      priceLabel: "Price",
+      priceLabel: "Price (A1 to B2)",
       uponRequest: "On request",
       levelsTitle: "Preparation for your exam level",
       featuresTitle: "What the preparation includes",
-      disclaimer:
-        "The course provides targeted exam preparation, but it cannot guarantee a passing result.",
+      disclaimer: "The course provides targeted exam preparation.",
       enroll: "Ask about exam preparation on WhatsApp",
     },
     nextIntake: {
